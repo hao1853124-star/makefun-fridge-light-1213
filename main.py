@@ -48,7 +48,9 @@ def cross_examine(line: str) -> list[str]:
             gaps.append(f"beat out of order: {beat} must come later")
         else:
             position = found
-    if line.count("'") % 2:
+    # Apostrophes inside sister's / hadn't are not quote marks;
+    # only a space-quote opens and a quote-semicolon closes.
+    if line.count(" '") != 1 or line.count("';") != 1:
         gaps.append("the quoted excuse is never closed")
     return gaps
 
